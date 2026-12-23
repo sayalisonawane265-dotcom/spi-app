@@ -5,5 +5,3 @@ matplotlib
 scipy
 geopandas
 pyogrio
-xarray
-netCDF4
