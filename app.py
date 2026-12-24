@@ -181,18 +181,6 @@ def draw_trend(spi, state_name, codes, names, from_year, to_year):
     return fig
 
 
-def trend_table(spi, codes, names, from_year, to_year):
-    """Linear trend of SPI-1 against year, for each selected district and month."""
-    rows = []
-    for code in codes:
-        for month_name, month in JJAS.items():
-            d = spi[(spi["district_code"] == code) & (spi["month"] == month)
-                    & (spi["year"].between(from_year, to_year))]
-            if len(d) >= 3:
-                r = stats.linregress(d["year"], d["spi1"])
-                rows.append({"District": names[code], "Month": month_name,
-                             "Slope per year": round(r.slope, 3), "p-value": round(r.pvalue, 3)})
-    return pd.DataFrame(rows)
 
 
 # ---------- THE SCREEN ----------
@@ -263,6 +251,4 @@ else:  # Trend
         fig = draw_trend(spi, state_name, chosen, names, from_year, to_year)
         st.pyplot(fig)
         plt.close(fig)
-        st.subheader("Linear trend of SPI-1 for each district and month")
-        st.dataframe(trend_table(spi, chosen, names, from_year, to_year), hide_index=True)
-        st.caption("Slope = change in SPI-1 per year. A p-value below 0.05 is usually read as a significant trend.")
+      
